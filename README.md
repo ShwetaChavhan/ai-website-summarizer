@@ -105,7 +105,7 @@ pip install -r requirements.txt
 
 ### 4. Configure your API key
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root. Copy content of .env.example file into .env. Replace the placeholder values with your own API key.
 
 ```env
 GROQ_API_KEY="your-groq-api-key"
