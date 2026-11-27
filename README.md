@@ -1,14 +1,14 @@
 ## AI Website Summarizer
 
-An AI-powered web application that extracts readable content from webpages and generates concise, easy-to-understand summaries using the Groq API.
+An AI-powered web application that extracts readable content from webpages and generates concise, easy-to-understand summaries.
 
-Built with Python, Gradio, Requests, BeautifulSoup, and the OpenAI Python SDK.
+Built with Python, Gradio, Requests, BeautifulSoup, and Langchain.
 
 ## Overview
 
-Reading long webpages can be time-consung. The AI Website Summarizer simplifies this process by fetching webpage content, extracting readable text, and using a large language model (LLM) to generate a concise summary.
+Reading long webpages can be time-consuming. The AI Website Summarizer simplifies this process by fetching webpage content, extracting readable text, and using a large language model (LLM) to generate a concise summary.
 
-Users can enter a website URL through a simple web interface and view the generated summary in Markdown format.
+Users can enter a website URL through a simple web interface and view the generated summary in markdown format.
 
 ## Features
 
@@ -16,7 +16,7 @@ Users can enter a website URL through a simple web interface and view the genera
 - **URL validation:** Supports HTTP and HTTPS URLs and can automatically add HTTPS when the scheme is omitted.
 - **Web scraping:** Fetches webpage content using Python Requests.
 - **HTML parsing:** Uses BeautifulSoup to extract readable text and remove common non-content elements.
-- **AI-powered summarization:** Uses the Groq API with an OpenAI-compatible Python SDK.
+- **AI-powered summarization:** Uses LangChain to interact with an LLM through the OpenAI API.
 - **Request timeout:** Configures a timeout to prevent requests from waiting indefinitely.
 - **Custom exceptions:** Uses application-specific exceptions to distinguish website-fetching failures from other errors.
 - **Environment-based configuration:** Loads API credentials from environment variables.
@@ -24,27 +24,26 @@ Users can enter a website URL through a simple web interface and view the genera
 
 ## Technology Stack
 
-| Technology        | Purpose                          |
-| ----------------- | -------------------------------- |
-| Python            | Application logic                |
-| Gradio            | Web interface                    |
-| requests          | HTTP requests                    |
-| beautifulsoup4    | HTML parsing and text extraction |
-| Groq API          | AI-generated summaries           |
-| OpenAI Python SDK | API client                       |
-| dotenv            | Environment variable loading     |
+| Technology        | Purpose                               |
+| ----------------- | --------------------------------------|
+| Python            | Application logic                     |
+| gradio            | Web interface                         |
+| requests          | HTTP requests                         |
+| beautifulsoup4    | HTML parsing and text extraction      |
+| OpenAI API        | AI-generated summaries                |
+| dotenv            | Environment variable loading          |
+| langchain         | LLM integration and prompt management |
 
 
 ## Project Structure
 
 ```text
-AI-Website-Summarizer/
+ai-website-summarizer/
 ├── src/
 │   ├── exceptions.py
 │   ├── logging_config.py
 │   ├── scraper.py
-│   ├── url_security.py
-│   └── website_summarizer.py
+│   └── url_security.py
 │
 ├── app.py
 ├── .env
@@ -56,10 +55,9 @@ AI-Website-Summarizer/
 
 ### Module Responsibilities
 
-- **`app.py`** — Creates and launches the Gradio interface, handles user requests, and displays summaries or user-friendly error messages.
+- **`app.py`** — Creates and launches the Gradio interface, handles user requests, coordinates webpage fetching and AI-powered summarization using LangChain, including prompt construction and LLM interaction, and displays summaries or user-friendly error messages.
 - **`src/url_security.py`** — Validates URL structure, checks allowed schemes and ports, and rejects URLs that resolve to non-public IP.
 - **`src/scraper.py`** — Fetches webpage content using HTTP requests, parses HTML, and extracts readable text.
-- **`src/website_summarizer.py`** — Coordinates webpage fetching and AI-powered summarization using the Groq API.
 - **`src/exceptions.py`** — Defines custom exceptions for URL validation and website-fetching errors.
 - **`src/logging_config.py`** — Configures application-wide logging, including log levels, output file, and log message format.
 - **`requirements.txt`** — Lists the Python dependencies required to run the application.
@@ -67,9 +65,9 @@ AI-Website-Summarizer/
 
 ## Prerequisites
 
-- Python 3.10 or later, subject to dependency compatibility.
+- Python 3.10 or later
 - pip.
-- A Groq API key.
+- An OpenAI API key.
 - An internet connection.
 
 ## Installation and Setup
@@ -110,7 +108,7 @@ pip install -r requirements.txt
 Create a `.env` file in the project root:
 
 ```env
-GROQ_API_KEY=your_groq_api_key
+GROQ_API_KEY="your-groq-api-key"
 ```
 
 Get an API key from the [Groq Console](https://console.groq.com/).
@@ -178,12 +176,11 @@ Recommended safeguards include:
 - Strengthen SSRF protection and redirect validation.
 - Add maximum response-size and content-type checks.
 - Improve main-article extraction.
-- Add automated tests using pytest.
 
 ## Author
 
 **Shweta Chavhan**
 
-Built as a learning project exploring Python web scraping, API integration, AI-powered text summarization.
+Built as a learning project exploring Python web scraping, API integration, AI-powered text summarization, Langchain framework.
 
 GitHub: [Shweta Chavhan](https://github.com/ShwetaChavhan)

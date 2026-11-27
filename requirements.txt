@@ -2,4 +2,6 @@ gradio
 requests
 openai
 dotenv
-beautifulsoup4
+bs4
+langchain_core
+langchain_openai
